@@ -520,7 +520,35 @@ def _sms_count_path() -> str:
     return os.environ.get("LEAD_SMS_COUNT_FILE", "").strip() or (_sales_db_path() + ".sms_count")
 
 
+def _sms_today() -> str:
+    """Day boundary for the daily text cap, in US Central time."""
+    try:
+        from zoneinfo import ZoneInfo
+
+        return datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d")
+    except Exception:
+        return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def _sms_sent_today() -> int:
+    """Count file holds 'YYYY-MM-DD N'. A different day (or old plain-number file) counts as 0."""
+    path = _sms_count_path()
+    if not os.path.exists(path):
+        return 0
+    try:
+        parts = open(path).read().split()
+    except OSError:
+        return 0
+    if len(parts) == 2 and parts[0] == _sms_today():
+        try:
+            return int(parts[1])
+        except ValueError:
+            return 0
+    return 0
+
+
 def _sms_budget_ok() -> bool:
+    """LEAD_SMS_MAX is the most lead texts allowed per Central-time day. Unset means no cap."""
     cap = os.environ.get("LEAD_SMS_MAX", "").strip()
     if not cap:
         return True
@@ -528,27 +556,15 @@ def _sms_budget_ok() -> bool:
         limit = int(cap)
     except ValueError:
         return False
-    path = _sms_count_path()
-    current = 0
-    if os.path.exists(path):
-        try:
-            current = int(open(path).read().strip() or "0")
-        except ValueError:
-            current = limit
-    return current < limit
+    return _sms_sent_today() < limit
 
 
 def _sms_mark_sent() -> None:
     path = _sms_count_path()
-    current = 0
-    if os.path.exists(path):
-        try:
-            current = int(open(path).read().strip() or "0")
-        except ValueError:
-            current = 0
+    current = _sms_sent_today()
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w") as f:
-        f.write(str(current + 1))
+        f.write(f"{_sms_today()} {current + 1}")
 
 
 def _send_quo_sms(body: str) -> tuple[bool, str]:
