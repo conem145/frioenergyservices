@@ -1,11 +1,13 @@
 /**
  * Frio Energy Services — Grok chat widget
- * Talks to POST https://app.frioenergyservices.com/api/chat (API key stays on the droplet).
+ * Talks to the site API. The Grok key stays on the server.
+ * window.FRIO_CHAT_API overrides the host for staging. Default is production.
  */
 (function () {
   var history = [];
   var open = false;
   var busy = false;
+  var API = (window.FRIO_CHAT_API || "https://app.frioenergyservices.com").replace(/\/$/, "");
 
   function el(tag, className, html) {
     var n = document.createElement(tag);
@@ -51,8 +53,18 @@
     addBubble(
       messages,
       "bot",
-      "Hi — ask about natural gas generator rentals, wellhead-gas pad power, coverage, or how to get a quote. For pricing/dispatch call (830) 346-1222 or use the quote form."
+      "Hi — ask about natural gas generator rentals, wellhead gas, or coverage. I can't quote a price or promise a unit. Leave your name and phone below, or call (830) 346-1222."
     );
+
+    var lead = el("form", "frio-lead-form");
+    lead.innerHTML =
+      '<p class="frio-lead-title">Have someone call you</p>' +
+      '<input name="name" autocomplete="name" maxlength="80" placeholder="Name" required>' +
+      '<input name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="Phone" required>' +
+      '<input name="company" autocomplete="organization" maxlength="80" placeholder="Company">' +
+      '<input name="location" maxlength="120" placeholder="Location (pad, town, or county)">' +
+      '<textarea name="details" maxlength="1000" placeholder="Job details (kW, wellhead gas, timing)"></textarea>' +
+      '<button type="submit">Send lead</button>';
 
     var form = el("form", "frio-chat-form");
     var input = document.createElement("input");
@@ -74,6 +86,7 @@
 
     panel.appendChild(header);
     panel.appendChild(messages);
+    panel.appendChild(lead);
     panel.appendChild(form);
     panel.appendChild(hint);
 
@@ -97,6 +110,57 @@
       setOpen(false);
     });
 
+    lead.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var data = {
+        name: (lead.name.value || "").trim(),
+        phone: (lead.phone.value || "").trim(),
+        company: (lead.company.value || "").trim(),
+        location: (lead.location.value || "").trim(),
+        details: (lead.details.value || "").trim(),
+      };
+      if (!data.name || !data.phone) return;
+      busy = true;
+      var btn = lead.querySelector("button");
+      btn.disabled = true;
+      fetch(API + "/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      })
+        .then(function (r) {
+          return r.json().then(function (j) {
+            return { ok: r.ok, body: j };
+          });
+        })
+        .then(function (res) {
+          if (!res.ok) {
+            var err =
+              (res.body && (res.body.detail || res.body.message)) ||
+              "Could not save that. Call (830) 346-1222.";
+            if (typeof err !== "string") err = JSON.stringify(err);
+            addBubble(messages, "err", err);
+            btn.disabled = false;
+            return;
+          }
+          addBubble(
+            messages,
+            "bot",
+            "Got it. A Frio person has your name and phone and will follow up. For urgent power call (830) 346-1222."
+          );
+          lead.reset();
+          btn.disabled = false;
+        })
+        .catch(function () {
+          addBubble(messages, "err", "Network error. Call (830) 346-1222.");
+          btn.disabled = false;
+        })
+        .finally(function () {
+          busy = false;
+        });
+    });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (busy) return;
@@ -111,7 +175,7 @@
       send.disabled = true;
       var thinking = addBubble(messages, "bot", "Thinking…");
 
-      fetch("https://app.frioenergyservices.com/api/chat", {
+      fetch(API + "/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text, history: history.slice(0, -1) }),

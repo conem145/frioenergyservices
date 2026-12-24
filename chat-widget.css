@@ -33,8 +33,8 @@
   right: 1.25rem;
   bottom: 5rem;
   z-index: 9999;
-  width: min(380px, calc(100vw - 1.5rem));
-  height: min(520px, calc(100vh - 7rem));
+  width: min(400px, calc(100vw - 1.5rem));
+  height: min(720px, calc(100vh - 6.5rem));
   display: none;
   flex-direction: column;
   border: 1px solid #1e2d3d;
@@ -82,6 +82,7 @@
 
 .frio-chat-messages {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 0.9rem;
   display: flex;
@@ -161,4 +162,56 @@
 }
 .frio-chat-hint a {
   color: #60a5fa;
+}
+
+.frio-lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.65rem 0.75rem 0.5rem;
+  border-top: 1px solid #1e2d3d;
+  background: #101826;
+}
+.frio-lead-title {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #9fb0c3;
+}
+.frio-lead-form input,
+.frio-lead-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #1e2d3d;
+  border-radius: 8px;
+  background: #0a1018;
+  color: #e8edf4;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  font-size: 0.78rem;
+  outline: none;
+}
+.frio-lead-form textarea {
+  min-height: 2.6rem;
+  resize: vertical;
+}
+.frio-lead-form input:focus,
+.frio-lead-form textarea:focus {
+  border-color: #3b82f6;
+}
+.frio-lead-form button {
+  border: none;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+}
+.frio-lead-form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
