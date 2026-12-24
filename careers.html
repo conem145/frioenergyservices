@@ -52,6 +52,11 @@ nav.desktop a:hover,nav.desktop a.active{background:var(--surface-2);color:var(-
 .btn-outline:hover{background:var(--surface-2);border-color:var(--border-strong)}
 .btn-phone{background:#166534;color:#fff;border-color:#166534}
 .btn-phone:hover{background:#15803d}
+.btn-alert{background:#9f1239;color:#fff;border-color:#9f1239}
+.btn-alert:hover{background:#be123c}
+.phone-bar{border-bottom:1px solid var(--border);background:#071018}
+.phone-bar-inner{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;justify-content:flex-end;align-items:center;padding-top:.45rem;padding-bottom:.45rem;font-size:.8125rem;line-height:1.4}
+.phone-bar a{color:#fff;font-weight:600;white-space:nowrap}
 .btn-sm{padding:.5rem 1rem;font-size:.8125rem}
 .btn-lg{padding:.75rem 1.5rem;font-size:.9375rem}
 .mobile-toggle{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer;font-size:1.25rem}
@@ -60,11 +65,13 @@ nav.desktop a:hover,nav.desktop a.active{background:var(--surface-2);color:var(-
 .mobile-nav.open{display:flex;flex-direction:column;gap:.25rem}
 .mobile-nav a{padding:.75rem;font-size:1rem;font-weight:500;border-radius:8px}
 .mobile-nav a:hover{background:var(--surface-2)}
-.mobile-cta{margin-top:.5rem;display:flex;align-items:center;justify-content:center;gap:.5rem;height:3rem;border-radius:8px;background:var(--fg);color:var(--bg);font-size:.875rem;font-weight:600}
+.mobile-cta{margin-top:.5rem;display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;height:auto;padding:.7rem .9rem;border-radius:8px;background:var(--fg);color:var(--bg);font-size:.875rem;font-weight:600;text-align:center;line-height:1.3;white-space:normal}
+.mobile-cta-alert{background:#9f1239;color:#fff}
 @media(min-width:768px){.mobile-nav{display:none!important}}
 
 /* Page hero */
-.page-hero{padding:8rem 0 3rem;border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--bg-el) 0%,var(--bg) 100%)}
+.page-hero{padding:10.5rem 0 3rem;border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--bg-el) 0%,var(--bg) 100%)}
+@media(min-width:800px){.page-hero{padding-top:8.75rem}}
 .eyebrow{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
 .page-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.25rem);font-weight:700;line-height:1.1;margin-top:.75rem;letter-spacing:-.02em}
 .page-hero .lede{margin-top:1rem;max-width:40rem;font-size:1.0625rem;line-height:1.7;color:var(--muted)}
@@ -111,9 +118,11 @@ nav.desktop a:hover,nav.desktop a.active{background:var(--surface-2);color:var(-
 @media(min-width:640px){.cta-content{padding:3rem 2.5rem}}
 @media(min-width:1024px){.cta-content{flex-direction:row;align-items:center;justify-content:space-between;padding:3rem 3.5rem}}
 .cta-content h2{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;line-height:1.15}
-.cta-content p{margin-top:.5rem;font-size:.875rem;line-height:1.6;color:rgba(232,237,244,.75);max-width:32rem}
+.cta-content p{margin-top:.5rem;font-size:.875rem;line-height:1.6;color:rgba(232,237,244,.75);max-width:36rem}
+.cta-content p a{color:#fff;font-weight:600;white-space:nowrap}
 .cta-btns{display:flex;flex-direction:column;gap:.75rem}
-@media(min-width:640px){.cta-btns{flex-direction:row}}
+.cta-btns .btn{white-space:normal;text-align:center;line-height:1.25}
+@media(min-width:900px){.cta-btns{flex-direction:row;flex-wrap:wrap}}
 
 /* Footer */
 footer{border-top:1px solid var(--border);background:var(--bg-el)}
@@ -127,15 +136,45 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
 .footer-col a:hover{color:var(--fg)}
 .footer-col li .icon-text{display:inline-flex;align-items:flex-start;gap:.5rem}
 .footer-col li .icon-text svg{margin-top:.125rem;flex-shrink:0;color:var(--accent)}
-.footer-bottom{display:flex;flex-direction:column;gap:.75rem;border-top:1px solid var(--border);padding-top:1.5rem;margin-top:.5rem;font-size:.75rem;color:var(--subtle)}
+.footer-bottom{display:flex;flex-direction:column;gap:.75rem;border-top:1px solid var(--border);padding:1.5rem 0 5rem;margin-top:.5rem;font-size:.75rem;color:var(--subtle)}
 @media(min-width:640px){.footer-bottom{flex-direction:row;justify-content:space-between;align-items:center}}
 .icon{display:inline-block;width:1rem;height:1rem;vertical-align:middle}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://frioenergyservices.com/#business",
+  "name": "Frio Energy Services",
+  "url": "https://frioenergyservices.com/",
+  "telephone": "+1-830-346-1222",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "telephone": "+1-830-346-1222",
+      "availableLanguage": "English"
+    },
+    {
+      "@type": "ContactPoint",
+      "contactType": "emergency",
+      "telephone": "+1-830-483-9575",
+      "availableLanguage": "English"
+    }
+  ]
+}
+</script>
 </style>
 </head>
 <body>
 
 <!-- Header -->
 <header class="header" id="site-header">
+<div class="phone-bar">
+  <div class="container phone-bar-inner">
+    <a href="tel:+18303461222">Sales &amp; office: (830) 346-1222</a>
+    <span>24/7 emergency / unit down: call or text <a href="tel:+18304839575">(830) 483-9575</a> · <a href="sms:+18304839575">Text</a></span>
+  </div>
+</div>
 <div class="container header-inner">
  <a href="/" class="logo">
  <img src="/images/logo-icon.png" alt="Frio Energy Services" width="40" height="40">
@@ -157,9 +196,9 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
  Fleet Monitor
  </a>
- <a href="tel:+18303461222" class="btn btn-phone btn-sm">
+ <a href="tel:+18303461222" class="btn btn-phone btn-sm" aria-label="Sales and office (830) 346-1222">
  <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
- (830) 346-1222
+ Sales
  </a>
  </div>
  <button class="mobile-toggle" onclick="document.getElementById('mobile-nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
@@ -172,7 +211,9 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <a href="/#quote" onclick="closeMobile()">Get a Quote</a>
  <a href="/careers.html" onclick="closeMobile()">Careers</a>
  <a href="https://tracker.frioenergyservices.com" target="_blank" rel="noopener" onclick="closeMobile()" style="color:var(--muted)">Fleet Monitor</a>
- <a href="tel:+18303461222" class="mobile-cta" onclick="closeMobile()">Call (830) 346-1222</a>
+ <a href="tel:+18303461222" class="mobile-cta" onclick="closeMobile()">Sales &amp; office: (830) 346-1222</a>
+ <a href="tel:+18304839575" class="mobile-cta mobile-cta-alert" onclick="closeMobile()">Unit down: call (830) 483-9575</a>
+ <a href="sms:+18304839575" class="mobile-cta" onclick="closeMobile()">Text unit down</a>
 </div>
 </header>
 
@@ -325,7 +366,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <ul class="side-list">
  <li>
  <span class="label">Phone</span>
- <span class="value"><a href="tel:+18303461222" style="color:var(--accent)">(830) 346-1222</a></span>
+ <span class="value"><a href="tel:+18303461222" style="color:var(--accent)">Sales &amp; office: (830) 346-1222</a><br><a href="tel:+18304839575" style="color:var(--accent)">Unit down: (830) 483-9575</a> · <a href="sms:+18304839575" style="color:var(--accent)">Text</a></span>
  </li>
  <li>
  <span class="label">HQ</span>
@@ -354,10 +395,12 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <div class="cta-content" style="margin-top:1.5rem">
  <div>
  <h2>Need a generator?</h2>
- <p>Call (830) 346-1222. The office line is answered 24/7. Or open Ask Frio and choose Have someone call you.</p>
+ <p>Sales &amp; office: <a href="tel:+18303461222">(830) 346-1222</a>. The office line is answered 24/7. 24/7 emergency / unit down: call or text <a href="tel:+18304839575">(830) 483-9575</a>. Or open Ask Frio and choose Have someone call you.</p>
  </div>
  <div class="cta-btns">
- <a href="tel:+18303461222" class="btn btn-phone btn-lg">Call 24/7</a>
+ <a href="tel:+18303461222" class="btn btn-phone btn-lg">Sales &amp; office: (830) 346-1222</a>
+ <a href="tel:+18304839575" class="btn btn-alert btn-lg">Unit down: (830) 483-9575</a>
+ <a href="sms:+18304839575" class="btn btn-outline btn-lg">Text unit down</a>
  <button type="button" class="btn btn-outline btn-lg" onclick="var b=document.querySelector('.frio-chat-btn'); if(b) b.click();">Have someone call you</button>
  </div>
  </div>
@@ -388,7 +431,8 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <div class="footer-col">
  <h3>Contact</h3>
  <ul>
- <li><a href="tel:+18303461222" class="icon-text"><svg width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> (830) 346-1222</a></li>
+ <li><a href="tel:+18303461222" class="icon-text"><svg width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Sales &amp; office: (830) 346-1222</a></li>
+ <li><a href="tel:+18304839575" class="icon-text"><svg width="16" height="16" fill="none" stroke="#fb7185" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> 24/7 emergency / unit down: (830) 483-9575</a> · <a href="sms:+18304839575">Text</a></li>
  <li><span class="icon-text"><svg width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>6711 Stella Link Rd STE 403<br>Houston, TX 77005</span></span></li>
  <li><a href="https://tracker.frioenergyservices.com" target="_blank" rel="noopener" class="icon-text"><svg width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Fleet Monitor</a></li>
  </ul>
