@@ -41,7 +41,7 @@ img{display:block;max-width:100%}
 @media(min-width:640px){.logo-sub{display:block}}
 nav.desktop{display:none;align-items:center;gap:.25rem}
 @media(min-width:1024px){nav.desktop{display:flex}}
-nav.desktop a{padding:.5rem .75rem;font-size:.875rem;font-weight:500;color:var(--muted);border-radius:6px;transition:all .15s}
+nav.desktop a{padding:.45rem .5rem;font-size:.8rem;font-weight:500;color:var(--muted);border-radius:6px;transition:all .15s;white-space:nowrap}
 nav.desktop a:hover,nav.desktop a.active{background:var(--surface-2);color:var(--fg)}
 .header-btns{display:none;align-items:center;gap:.5rem}
 @media(min-width:768px){.header-btns{display:flex}}
@@ -351,6 +351,16 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <a href="/" class="btn btn-outline btn-lg">Back to Frio Energy</a>
  </div>
  </div>
+ <div class="cta-content" style="margin-top:1.5rem">
+ <div>
+ <h2>Need a generator?</h2>
+ <p>Call (830) 346-1222. The office line is answered 24/7. Or open Ask Frio and choose Have someone call you.</p>
+ </div>
+ <div class="cta-btns">
+ <a href="tel:+18303461222" class="btn btn-phone btn-lg">Call 24/7</a>
+ <button type="button" class="btn btn-outline btn-lg" onclick="var b=document.querySelector('.frio-chat-btn'); if(b) b.click();">Have someone call you</button>
+ </div>
+ </div>
  </div>
 </section>
 
@@ -390,9 +400,9 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <li><a href="/oilfield-generator-rental.html">Oilfield generator rental</a></li>
  <li><a href="/eagle-ford-generator-rental.html">Eagle Ford</a></li>
  <li><a href="/south-texas-generator-rental.html">South Texas</a></li>
- <li><a href="/houston-generator-rental.html">Houston headquarters</a></li>
- <li><a href="/laredo-generator-rental.html">Laredo quote request</a></li>
- <li><a href="/permian-generator-rental.html">Permian quote request</a></li>
+ <li><a href="/houston-generator-rental.html">Houston</a></li>
+ <li><a href="/laredo-generator-rental.html">Laredo</a></li>
+ <li><a href="/permian-generator-rental.html">Permian</a></li>
  </ul>
  </div>
  </div>
@@ -409,5 +419,7 @@ function closeMobile() {
  if (nav) nav.classList.remove('open');
 }
 </script>
+<link rel="stylesheet" href="/chat-widget.css">
+<script src="/chat-widget.js" defer></script>
 </body>
 </html>
