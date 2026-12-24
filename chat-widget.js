@@ -41,7 +41,7 @@
     var titles = el("div", "");
     titles.appendChild(el("h3", "", "Frio Energy Assistant"));
     titles.appendChild(
-      el("p", "", "Generators · Eagle Ford · 24/7 support · Powered by Grok")
+      el("p", "", "Generators · every major basin · 24/7 support")
     );
     var close = el("button", "frio-chat-close", "×");
     close.type = "button";
@@ -53,7 +53,7 @@
     addBubble(
       messages,
       "bot",
-      "Hi — ask about natural gas generator rentals, wellhead gas, or coverage. I can't quote a price or promise a unit. Leave your name and phone below. Sales: (830) 346-1222. If a unit is down, call or text (830) 483-9575."
+      "Hi — ask about natural gas generator rentals, wellhead gas, or coverage. I can't quote a price or promise a unit. Leave your name and phone below. Sales: (830) 346-1222. 24/7 Service: call or text (830) 483-9575."
     );
 
     var lead = el("form", "frio-lead-form");
@@ -81,7 +81,7 @@
     var hint = el(
       "div",
       "frio-chat-hint",
-      'Urgent power? <a href="tel:+18303461222">(830) 346-1222</a> · <a href="#quote">Request a quote</a>'
+      'Sales: <a href="tel:+18303461222">(830) 346-1222</a> · 24/7 Service: <a href="tel:+18304839575">(830) 483-9575</a>'
     );
 
     panel.appendChild(header);

@@ -55,8 +55,11 @@ nav.desktop a:hover,nav.desktop a.active{background:var(--surface-2);color:var(-
 .btn-alert{background:#9f1239;color:#fff;border-color:#9f1239}
 .btn-alert:hover{background:#be123c}
 .phone-bar{border-bottom:1px solid var(--border);background:#071018}
-.phone-bar-inner{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;justify-content:flex-end;align-items:center;padding-top:.45rem;padding-bottom:.45rem;font-size:.8125rem;line-height:1.4}
-.phone-bar a{color:#fff;font-weight:600;white-space:nowrap}
+.phone-bar .phone-bar-inner{max-width:none;padding-left:.45rem;padding-right:.45rem}
+.phone-bar-inner{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:.25rem .4rem;padding:.4rem 0;font-size:clamp(.56rem,2.35vw,.8125rem);line-height:1.2;white-space:nowrap;overflow:hidden}
+.phone-bar a,.phone-bar .phone-svc{color:#fff;font-weight:600;white-space:nowrap}
+.phone-sep{color:#5c6d7e;font-weight:500}
+@media(min-width:900px){.phone-bar-inner{justify-content:flex-end;font-size:.8125rem;gap:.4rem .9rem;overflow:visible}}
 .btn-sm{padding:.5rem 1rem;font-size:.8125rem}
 .btn-lg{padding:.75rem 1.5rem;font-size:.9375rem}
 .mobile-toggle{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--fg);cursor:pointer;font-size:1.25rem}
@@ -156,7 +159,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
     },
     {
       "@type": "ContactPoint",
-      "contactType": "emergency",
+      "contactType": "24/7 service",
       "telephone": "+1-830-483-9575",
       "availableLanguage": "English"
     }
@@ -171,8 +174,9 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
 <header class="header" id="site-header">
 <div class="phone-bar">
   <div class="container phone-bar-inner">
-    <a href="tel:+18303461222">Sales &amp; office: (830) 346-1222</a>
-    <span>24/7 emergency / unit down: call or text <a href="tel:+18304839575">(830) 483-9575</a> · <a href="sms:+18304839575">Text</a></span>
+    <a href="tel:+18303461222">Sales (830) 346-1222</a>
+    <span class="phone-sep" aria-hidden="true">·</span>
+    <span class="phone-svc">24/7 Service: <a href="tel:+18304839575">(830) 483-9575</a> · <a href="sms:+18304839575">Text</a></span>
   </div>
 </div>
 <div class="container header-inner">
@@ -209,11 +213,23 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <a href="/#fleet" onclick="closeMobile()">Fleet</a>
  <a href="/#coverage" onclick="closeMobile()">Coverage</a>
  <a href="/#quote" onclick="closeMobile()">Get a Quote</a>
+ <a href="/frio-intelligence.html" onclick="closeMobile()">Frio Intelligence</a>
+ <a href="/haynesville-generator-rental.html" onclick="closeMobile()">Haynesville</a>
+ <a href="/eagle-ford-generator-rental.html" onclick="closeMobile()">Eagle Ford</a>
+ <a href="/permian-generator-rental.html" onclick="closeMobile()">Permian</a>
+ <a href="/dj-basin-generator-rental.html" onclick="closeMobile()">DJ Basin</a>
+ <a href="/bakken-generator-rental.html" onclick="closeMobile()">Bakken</a>
+ <a href="/anadarko-generator-rental.html" onclick="closeMobile()">Anadarko</a>
+ <a href="/marcellus-utica-generator-rental.html" onclick="closeMobile()">Marcellus / Utica</a>
+ <a href="/uinta-generator-rental.html" onclick="closeMobile()">Uinta</a>
+ <a href="/south-texas-generator-rental.html" onclick="closeMobile()">South Texas</a>
+ <a href="/laredo-generator-rental.html" onclick="closeMobile()">Laredo</a>
+ <a href="/houston-generator-rental.html" onclick="closeMobile()">Houston</a>
  <a href="/careers.html" onclick="closeMobile()">Careers</a>
  <a href="https://tracker.frioenergyservices.com" target="_blank" rel="noopener" onclick="closeMobile()" style="color:var(--muted)">Fleet Monitor</a>
  <a href="tel:+18303461222" class="mobile-cta" onclick="closeMobile()">Sales &amp; office: (830) 346-1222</a>
- <a href="tel:+18304839575" class="mobile-cta mobile-cta-alert" onclick="closeMobile()">Unit down: call (830) 483-9575</a>
- <a href="sms:+18304839575" class="mobile-cta" onclick="closeMobile()">Text unit down</a>
+ <a href="tel:+18304839575" class="mobile-cta mobile-cta-alert" onclick="closeMobile()">24/7 Service: (830) 483-9575</a>
+ <a href="sms:+18304839575" class="mobile-cta" onclick="closeMobile()">Text 24/7 Service</a>
 </div>
 </header>
 
@@ -222,7 +238,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <div class="container">
  <div class="eyebrow">Careers | Now hiring</div>
  <h1>Outside Sales Representative</h1>
- <p class="lede">Natural gas generator rentals for oil &amp; gas. Help build Frio Energy Services across the Eagle Ford and Texas - for professionals with a book of business, or the relationships to build one.</p>
+ <p class="lede">Natural gas generator rentals for oil &amp; gas across every major U.S. basin. Help build Frio Energy Services — for professionals with a book of business, or the relationships to build one.</p>
  <div class="hero-meta">
  <span class="chip"><strong>Houston, TX</strong> | Eagle Ford / Texas territory</span>
  <span class="chip">Full-time | Outside sales</span>
@@ -242,7 +258,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
 
  <div class="job-block">
  <h2>About Frio Energy Services</h2>
- <p>Frio Energy Services, LLC is a Houston-based oilfield services company specializing in <strong style="color:var(--fg)">natural gas generator rentals</strong> for oil and gas operations. We deliver, set up, connect to wellhead gas, and support units <strong style="color:var(--fg)">24/7</strong> - from single wells to full pads - primarily across the <strong style="color:var(--fg)">Eagle Ford</strong> and broader Texas.</p>
+ <p>Frio Energy Services, LLC is a Houston-based oilfield services company specializing in <strong style="color:var(--fg)">natural gas generator rentals</strong> for oil and gas. We deliver, set up, connect to wellhead gas, and support units <strong style="color:var(--fg)">24/7</strong> — from single wells to full pads — across <strong style="color:var(--fg)">every major U.S. oil and gas basin</strong>, including the Haynesville, Eagle Ford, and the Permian.</p>
  <p>Our model is simple: one call, full service, no subcontractors. Reliable power that keeps the pad producing.</p>
  <p>We are growing and looking for a polished, relationship-driven Outside Sales Representative who can open doors with operators and production leadership - and help build the commercial side of the business with us.</p>
  </div>
@@ -366,7 +382,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <ul class="side-list">
  <li>
  <span class="label">Phone</span>
- <span class="value"><a href="tel:+18303461222" style="color:var(--accent)">Sales &amp; office: (830) 346-1222</a><br><a href="tel:+18304839575" style="color:var(--accent)">Unit down: (830) 483-9575</a> · <a href="sms:+18304839575" style="color:var(--accent)">Text</a></span>
+ <span class="value"><a href="tel:+18303461222" style="color:var(--accent)">Sales &amp; office: (830) 346-1222</a><br><a href="tel:+18304839575" style="color:var(--accent)">24/7 Service: (830) 483-9575</a> · <a href="sms:+18304839575" style="color:var(--accent)">Text</a></span>
  </li>
  <li>
  <span class="label">HQ</span>
@@ -395,12 +411,12 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <div class="cta-content" style="margin-top:1.5rem">
  <div>
  <h2>Need a generator?</h2>
- <p>Sales &amp; office: <a href="tel:+18303461222">(830) 346-1222</a>. The office line is answered 24/7. 24/7 emergency / unit down: call or text <a href="tel:+18304839575">(830) 483-9575</a>. Or open Ask Frio and choose Have someone call you.</p>
+ <p>Sales &amp; office: <a href="tel:+18303461222">(830) 346-1222</a>. The office line is answered 24/7. 24/7 Service: call or text <a href="tel:+18304839575">(830) 483-9575</a>. Or open Ask Frio and choose Have someone call you.</p>
  </div>
  <div class="cta-btns">
  <a href="tel:+18303461222" class="btn btn-phone btn-lg">Sales &amp; office: (830) 346-1222</a>
- <a href="tel:+18304839575" class="btn btn-alert btn-lg">Unit down: (830) 483-9575</a>
- <a href="sms:+18304839575" class="btn btn-outline btn-lg">Text unit down</a>
+ <a href="tel:+18304839575" class="btn btn-alert btn-lg">24/7 Service: (830) 483-9575</a>
+ <a href="sms:+18304839575" class="btn btn-outline btn-lg">Text 24/7 Service</a>
  <button type="button" class="btn btn-outline btn-lg" onclick="var b=document.querySelector('.frio-chat-btn'); if(b) b.click();">Have someone call you</button>
  </div>
  </div>
@@ -416,7 +432,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <img src="/images/logo-icon.png" alt="" width="36" height="36" style="height:2.25rem;width:2.25rem;border-radius:4px;object-fit:contain">
  <div style="font-family:var(--font-display);font-size:1.125rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Frio Energy Services</div>
  </div>
- <p>Powering Eagle Ford operations with reliable natural gas generators. Delivered, connected, and maintained 24/7.</p>
+ <p>Natural gas generator rentals for every major U.S. oil and gas basin. Delivered, connected, and maintained 24/7.</p>
  </div>
  <div class="footer-col">
  <h3>Navigate</h3>
@@ -432,7 +448,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <h3>Contact</h3>
  <ul>
  <li><a href="tel:+18303461222" class="icon-text"><svg width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Sales &amp; office: (830) 346-1222</a></li>
- <li><a href="tel:+18304839575" class="icon-text"><svg width="16" height="16" fill="none" stroke="#fb7185" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> 24/7 emergency / unit down: (830) 483-9575</a> · <a href="sms:+18304839575">Text</a></li>
+ <li><a href="tel:+18304839575" class="icon-text"><svg width="16" height="16" fill="none" stroke="#fb7185" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> 24/7 Service: (830) 483-9575</a> · <a href="sms:+18304839575">Text</a></li>
  <li><span class="icon-text"><svg width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> <span>6711 Stella Link Rd STE 403<br>Houston, TX 77005</span></span></li>
  <li><a href="https://tracker.frioenergyservices.com" target="_blank" rel="noopener" class="icon-text"><svg width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Fleet Monitor</a></li>
  </ul>
@@ -442,11 +458,18 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <ul>
  <li><a href="/natural-gas-generator-rental.html">Natural gas generator rental</a></li>
  <li><a href="/oilfield-generator-rental.html">Oilfield generator rental</a></li>
+ <li><a href="/frio-intelligence.html">Frio Intelligence</a></li>
+ <li><a href="/haynesville-generator-rental.html">Haynesville</a></li>
  <li><a href="/eagle-ford-generator-rental.html">Eagle Ford</a></li>
+ <li><a href="/permian-generator-rental.html">Permian</a></li>
+ <li><a href="/dj-basin-generator-rental.html">DJ Basin</a></li>
+ <li><a href="/bakken-generator-rental.html">Bakken</a></li>
+ <li><a href="/anadarko-generator-rental.html">Anadarko</a></li>
+ <li><a href="/marcellus-utica-generator-rental.html">Marcellus / Utica</a></li>
+ <li><a href="/uinta-generator-rental.html">Uinta</a></li>
  <li><a href="/south-texas-generator-rental.html">South Texas</a></li>
  <li><a href="/houston-generator-rental.html">Houston</a></li>
  <li><a href="/laredo-generator-rental.html">Laredo</a></li>
- <li><a href="/permian-generator-rental.html">Permian</a></li>
  </ul>
  </div>
  </div>
