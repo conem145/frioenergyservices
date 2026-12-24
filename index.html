@@ -235,10 +235,13 @@ nav.desktop a:hover{background:var(--surface-2);color:var(--fg)}
 .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
 @media(min-width:640px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--bg-el);padding:1.5rem 1rem;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:639px){.stat{padding:1.25rem .6rem}}
 @media(min-width:640px){.stat{padding:1.75rem 1.5rem}}
-.stat-val{font-family:var(--font-display);font-size:1.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
-@media(min-width:640px){.stat-val{font-size:2.25rem}}
+.stat-val{font-family:var(--font-display);font-size:1.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+@media(max-width:639px){.stat-val{font-size:1.35rem;letter-spacing:.02em}}
+@media(min-width:640px){.stat-val{font-size:2.25rem;letter-spacing:.05em}}
 .stat-unit{font-size:1rem;font-weight:500;color:var(--accent);margin-left:.25rem}
+@media(max-width:639px){.stat-unit{font-size:.9rem}}
 @media(min-width:640px){.stat-unit{font-size:1.25rem}}
 .stat-label{margin-top:.25rem;font-size:.6875rem;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--subtle)}
 
@@ -308,7 +311,7 @@ nav.desktop a:hover{background:var(--surface-2);color:var(--fg)}
 .monitor-unit .u-status.ok{background:rgba(34,197,94,.15);color:var(--success)}
 .monitor-unit .u-status.warn{background:rgba(234,179,8,.18);color:#eab308}
 .monitor-unit .u-metrics{margin-top:.65rem;display:grid;grid-template-columns:1fr 1fr;gap:.35rem .75rem;font-size:.75rem;color:var(--muted)}
-.monitor-unit .u-metrics span{color:var(--fg);font-weight:600}
+.monitor-unit .u-metrics span{color:var(--fg);font-weight:600;white-space:nowrap}
 .monitor-unit .u-note{margin-top:.65rem;font-size:.75rem;line-height:1.45;color:var(--muted);border-top:1px solid var(--border);padding-top:.6rem}
 .monitor-unit .u-note em{font-style:normal;color:#eab308;font-weight:600}
 .monitor-ctas{margin-top:1.75rem;display:flex;flex-direction:column;gap:.75rem}
@@ -601,26 +604,26 @@ section[id]{scroll-margin-top:5rem}
       <div class="monitor-units">
         <div class="monitor-unit">
           <div class="u-top">
-            <span class="u-id">Your unit</span>
+            <span class="u-id">Unit A</span>
             <span class="u-status ok">Running</span>
           </div>
           <div class="u-metrics">
-            <div>Oil <span>On your login</span></div>
-            <div>Coolant <span>On your login</span></div>
-            <div>Voltage <span>On your login</span></div>
-            <div>RPM <span>On your login</span></div>
+            <div>Oil <span>485 kPa</span></div>
+            <div>Coolant <span>82&deg;C</span></div>
+            <div>Voltage <span>476 V</span></div>
+            <div>RPM <span>1,800</span></div>
           </div>
         </div>
         <div class="monitor-unit">
           <div class="u-top">
-            <span class="u-id">Your unit</span>
+            <span class="u-id">Unit B</span>
             <span class="u-status ok">Running</span>
           </div>
           <div class="u-metrics">
-            <div>Load <span>On your login</span></div>
-            <div>Battery <span>On your login</span></div>
-            <div>Faults <span>On your login</span></div>
-            <div>RPM <span>On your login</span></div>
+            <div>Oil <span>510 kPa</span></div>
+            <div>Coolant <span>79&deg;C</span></div>
+            <div>Voltage <span>472 V</span></div>
+            <div>RPM <span>1,800</span></div>
           </div>
           <p class="u-note">Illustration only. Not a live reading and not a real unit. Your login shows your own units. The crew is texted when a unit shuts down or stops reporting, and again when it is back up.</p>
         </div>
@@ -628,12 +631,12 @@ section[id]{scroll-margin-top:5rem}
     </div>
   </div>
   <div class="monitor-track">
-    <div class="t-item"><div class="t-label">Oil pressure</div><div class="t-desc">On your login</div></div>
-    <div class="t-item"><div class="t-label">Coolant temp</div><div class="t-desc">On your login</div></div>
-    <div class="t-item"><div class="t-label">Battery</div><div class="t-desc">On your login</div></div>
-    <div class="t-item"><div class="t-label">Voltage / load</div><div class="t-desc">On your login</div></div>
-    <div class="t-item"><div class="t-label">RPM</div><div class="t-desc">On your login</div></div>
-    <div class="t-item"><div class="t-label">Fault codes</div><div class="t-desc">On your login</div></div>
+    <div class="t-item"><div class="t-label">Oil pressure</div><div class="t-desc">On the live watch</div></div>
+    <div class="t-item"><div class="t-label">Coolant temp</div><div class="t-desc">Catch heat before a trip</div></div>
+    <div class="t-item"><div class="t-label">Battery</div><div class="t-desc">No dead starts after shutdown</div></div>
+    <div class="t-item"><div class="t-label">Voltage / load</div><div class="t-desc">Protect downstream equipment</div></div>
+    <div class="t-item"><div class="t-label">RPM</div><div class="t-desc">Stall &amp; speed anomalies</div></div>
+    <div class="t-item"><div class="t-label">Fault codes</div><div class="t-desc">Logged with time &amp; severity</div></div>
   </div>
 </div>
 </section>
@@ -817,7 +820,7 @@ section[id]{scroll-margin-top:5rem}
   <div class="cta-content">
     <div style="max-width:32rem">
       <h2>Need power on location?</h2>
-      <p>AI-run power, then your own login once the unit is on the pad. Sales &amp; office: <a href="tel:+18303461222">(830) 346-1222</a>. 24/7 Service: call or text <a href="tel:+18304839575">(830) 483-9575</a>. Or open Ask Frio.</p>
+      <p>You get AI-run power. Your login shows the unit after we set it on the pad. Sales &amp; office: <a href="tel:+18303461222">(830) 346-1222</a>. 24/7 Service: call or text <a href="tel:+18304839575">(830) 483-9575</a>. Or open Ask Frio.</p>
     </div>
     <div class="cta-btns">
       <a href="tel:+18303461222" class="btn btn-phone btn-lg">Sales &amp; office: (830) 346-1222</a>
@@ -847,7 +850,6 @@ section[id]{scroll-margin-top:5rem}
       <ul>
         <li><a href="#why">Why Frio</a></li>
         <li><a href="#intelligence">Frio Intelligence</a></li>
-        <li><a href="/frio-intelligence.html">Intelligence page</a></li>
         <li><a href="#process">How It Works</a></li>
         <li><a href="#fleet">Fleet</a></li>
         <li><a href="#quote">Request a Quote</a></li>

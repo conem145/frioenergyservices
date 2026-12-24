@@ -218,7 +218,22 @@
 
 a.svc-line{white-space:normal}
 
+/* The page scrolls inside the body. html keeps the overflow, or the
+   body overflow is handed to the window and copy slides under the button.
+   The button sits in the strip below the body. */
+html {
+  background: #0a1018;
+  height: 100dvh;
+  overflow: hidden;
+}
+body {
+  height: calc(100dvh - 5.75rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
 @media (max-width: 800px) {
+  body { height: calc(100dvh - 4.5rem); }
   .frio-chat-btn {
     width: 2.75rem;
     height: 2.75rem;
@@ -239,50 +254,8 @@ a.svc-line{white-space:normal}
     white-space: nowrap;
     border: 0;
   }
-  body { padding-bottom: 4.5rem; }
-  .container:not(.phone-bar-inner):not(.header-inner):not(.basin-bar),
-  .cta-content,
-  .cta-inner {
-    padding-right: 4.25rem;
-  }
-  .container:not(.phone-bar-inner):not(.header-inner):not(.basin-bar) > *,
-  .job-layout,
-  .job-layout > *,
-  .job-main,
-  .sidebar,
-  .cta-inner,
-  .cta-content {
-    min-width: 0;
-    max-width: 100%;
-  }
-  .mobile-nav {
-    padding-right: 4.25rem;
-    padding-bottom: 5rem;
-  }
-  h1, h2, h3, p, li, figcaption, dd, .heading, .lede, .prose, .section-text, .svc-line {
-    overflow-wrap: break-word;
-  }
-}
-@media (max-width: 420px) {
-  .heading { font-size: 1.55rem; }
-  .monitor-layout,
-  .monitor-layout > *,
-  .cards,
-  .cards > *,
-  .layout,
-  .layout > *,
-  .quote-grid,
-  .quote-grid > *,
-  .coverage-grid,
-  .coverage-grid > *,
-  .footer-grid,
-  .footer-grid > *,
-  .stats-grid,
-  .stats-grid > *,
-  .form-grid,
-  .form-grid > *,
-  .hero-content,
-  .hero-content > * {
-    min-width: 0;
+  .mobile-nav.open {
+    max-height: calc(100dvh - 12rem);
+    overflow-y: auto;
   }
 }
