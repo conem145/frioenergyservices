@@ -53,7 +53,7 @@
     addBubble(
       messages,
       "bot",
-      "Hi — ask about natural gas generator rentals, wellhead gas, or coverage. I can't quote a price or promise a unit. Leave your name and phone below, or call (830) 346-1222."
+      "Hi — ask about natural gas generator rentals, wellhead gas, or coverage. I can't quote a price or promise a unit. Leave your name and phone below. Sales: (830) 346-1222. If a unit is down, call or text (830) 483-9575."
     );
 
     var lead = el("form", "frio-lead-form");
