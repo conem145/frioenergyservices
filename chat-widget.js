@@ -41,7 +41,7 @@
     var titles = el("div", "");
     titles.appendChild(el("h3", "", "Frio Energy Assistant"));
     titles.appendChild(
-      el("p", "", "Generators · every major basin · 24/7 support")
+      el("p", "", "Superintelligence · your units, live")
     );
     var close = el("button", "frio-chat-close", "×");
     close.type = "button";
@@ -53,7 +53,7 @@
     addBubble(
       messages,
       "bot",
-      "Hi — ask about natural gas generator rentals, wellhead gas, or coverage. I can't quote a price or promise a unit. Leave your name and phone below. Sales: (830) 346-1222. 24/7 Service: call or text (830) 483-9575."
+      "Hi — generator rental powered by superintelligence. Ask about natural gas rentals, your customer login, or coverage. I can't quote a price or promise a unit. Leave your name and phone below. Sales: (830) 346-1222. 24/7 Service: call or text (830) 483-9575."
     );
 
     var lead = el("form", "frio-lead-form");
