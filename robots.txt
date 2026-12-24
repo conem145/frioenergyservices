@@ -1,3 +1,6 @@
+# Public HTML is allowed, including service and area pages.
+# Laredo and Permian pages are quote requests, not extra coverage claims.
+
 User-agent: *
 Allow: /
 

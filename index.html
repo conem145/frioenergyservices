@@ -3,66 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frio Energy Services - Natural Gas Generator Rentals | Eagle Ford, Texas</title>
-<meta name="description" content="Natural gas generator rentals for Eagle Ford oil & gas. 50-400 kW units with Frio AI monitoring—catch small problems before pad shutdowns. Delivery, setup, 24/7 field support.">
+<title>Natural Gas Generator Rental | Frio Energy Services | Eagle Ford</title>
+<meta name="description" content="Natural gas generator rental for Eagle Ford and South Texas oil and gas. 50-400 kW, wellhead gas, delivery, and 24/7 support. Call (830) 346-1222.">
 <link rel="canonical" href="https://frioenergyservices.com/">
-<meta property="og:title" content="Frio Energy Services - Natural Gas Generator Rentals | Eagle Ford, Texas">
-<meta property="og:description" content="Natural gas generator rentals with 24/7 AI monitoring. Early fault detection, fewer emergency callouts, more pad uptime. Eagle Ford & Texas.">
+<meta property="og:title" content="Natural Gas Generator Rental | Frio Energy Services | Eagle Ford">
+<meta property="og:description" content="Natural gas generator rental for Eagle Ford and South Texas oil and gas. 50-400 kW, wellhead gas, delivery, and 24/7 support. Call (830) 346-1222.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://frioenergyservices.com/">
 <meta property="og:image" content="https://frioenergyservices.com/images/logo-icon.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Frio Energy Services - Natural Gas Generator Rentals">
-<meta name="twitter:description" content="Natural gas generator rentals for Eagle Ford and Texas oil & gas. 50-400 kW units. Delivery, setup, 24/7 support.">
+<meta name="twitter:title" content="Natural Gas Generator Rental | Frio Energy Services">
+<meta name="twitter:description" content="Natural gas generator rental for Eagle Ford and South Texas oil and gas. 50-400 kW, wellhead gas, delivery, and 24/7 support. Call (830) 346-1222.">
 <link rel="icon" href="/images/logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Frio Energy Services",
-  "description": "Natural gas generator rentals for oil and gas operators across Eagle Ford and Texas. Delivery, setup, fuel connection, 24/7 field support, and AI predictive monitoring. 50-400 kW units.",
-  "url": "https://frioenergyservices.com/",
-  "telephone": "+1-830-346-1222",
-  "image": "https://frioenergyservices.com/images/logo-icon.png",
-  "logo": "https://frioenergyservices.com/images/logo-icon.png",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "6711 Stella Link Rd STE 403",
-    "addressLocality": "Houston",
-    "addressRegion": "TX",
-    "postalCode": "77005",
-    "addressCountry": "US"
-  },
-  "areaServed": [
+  "@graph": [
     {
-      "@type": "Place",
-      "name": "Eagle Ford Shale"
+      "@type": "LocalBusiness",
+      "@id": "https://frioenergyservices.com/#business",
+      "name": "Frio Energy Services",
+      "description": "Natural gas generator rentals for oil and gas operators. Headquartered in Houston. Focused on the Eagle Ford and South Texas. 50-400 kW units, wellhead gas, delivery, setup, and 24/7 field support.",
+      "url": "https://frioenergyservices.com/",
+      "telephone": "+1-830-346-1222",
+      "image": "https://frioenergyservices.com/images/logo-icon.png",
+      "logo": "https://frioenergyservices.com/images/logo-icon.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "6711 Stella Link Rd STE 403",
+        "addressLocality": "Houston",
+        "addressRegion": "TX",
+        "postalCode": "77005",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {"@type": "Place", "name": "Eagle Ford Shale"},
+        {"@type": "Place", "name": "South Texas"},
+        {"@type": "State", "name": "Texas"}
+      ],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
+      "sameAs": ["https://tracker.frioenergyservices.com"]
     },
     {
-      "@type": "State",
-      "name": "Texas"
+      "@type": "Service",
+      "@id": "https://frioenergyservices.com/natural-gas-generator-rental.html#service",
+      "name": "Natural gas generator rental",
+      "serviceType": "Natural gas generator rental",
+      "description": "Natural gas generator rentals for oil and gas. 50-400 kW units that run on wellhead gas. Delivery, setup, fuel connection, maintenance, teardown, and 24/7 field support. No subcontractors.",
+      "url": "https://frioenergyservices.com/natural-gas-generator-rental.html",
+      "provider": {"@id": "https://frioenergyservices.com/#business"},
+      "areaServed": [
+        {"@type": "Place", "name": "Eagle Ford Shale"},
+        {"@type": "Place", "name": "South Texas"},
+        {"@type": "State", "name": "Texas"}
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://frioenergyservices.com/oilfield-generator-rental.html#service",
+      "name": "Oilfield generator rental",
+      "serviceType": "Oilfield generator rental",
+      "description": "Natural gas generator rental for oil and gas field work, from a single well to a full pad. 50-400 kW, wellhead gas, delivery, setup, and 24/7 field support.",
+      "url": "https://frioenergyservices.com/oilfield-generator-rental.html",
+      "provider": {"@id": "https://frioenergyservices.com/#business"},
+      "areaServed": [
+        {"@type": "Place", "name": "Eagle Ford Shale"},
+        {"@type": "Place", "name": "South Texas"},
+        {"@type": "State", "name": "Texas"}
+      ]
     }
-  ],
-  "priceRange": "$$",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ],
-    "opens": "00:00",
-    "closes": "23:59"
-  },
-  "sameAs": [
-    "https://tracker.frioenergyservices.com"
   ]
 }
 </script>
@@ -302,6 +319,14 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
 
 /* Scroll margin for sections */
 section[id]{scroll-margin-top:5rem}
+.area-links{margin-top:1.75rem}
+.area-links-label{font-size:.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--subtle)}
+.area-links ul{margin-top:.75rem;list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.area-links a{font-size:.875rem;font-weight:500;color:var(--accent-soft)}
+.area-links a:hover{text-decoration:underline}
+.area-note{margin-top:.75rem;font-size:.8125rem;line-height:1.55;color:var(--muted);max-width:36rem}
+.info-card a{color:var(--accent-soft)}
+.info-card a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -569,10 +594,23 @@ section[id]{scroll-margin-top:5rem}
       <p class="section-text">Headquartered in Houston with boots-on-the-ground support across South Texas oilfield operations. We specialize in natural gas generator rentals where uptime and fuel cost actually matter.</p>
       <div class="info-cards">
         <div class="info-card"><dt>HQ</dt><dd>6711 Stella Link Rd STE 403, Houston, TX 77005</dd></div>
-        <div class="info-card"><dt>Phone</dt><dd>(830) 346-1222</dd></div>
+        <div class="info-card"><dt>Phone</dt><dd><a href="tel:+18303461222">(830) 346-1222</a></dd></div>
         <div class="info-card"><dt>Focus basin</dt><dd>Eagle Ford Shale &amp; broader Texas</dd></div>
         <div class="info-card"><dt>Equipment</dt><dd>Natural gas generators, 50&ndash;400 kW</dd></div>
       </div>
+      <nav class="area-links" aria-label="Service and area pages">
+        <p class="area-links-label">Service pages</p>
+        <ul>
+          <li><a href="/natural-gas-generator-rental.html">Natural gas generator rental</a></li>
+          <li><a href="/oilfield-generator-rental.html">Oilfield generator rental</a></li>
+          <li><a href="/houston-generator-rental.html">Houston headquarters</a></li>
+          <li><a href="/south-texas-generator-rental.html">South Texas</a></li>
+          <li><a href="/eagle-ford-generator-rental.html">Eagle Ford</a></li>
+          <li><a href="/laredo-generator-rental.html">Laredo quote request</a></li>
+          <li><a href="/permian-generator-rental.html">Permian quote request</a></li>
+        </ul>
+        <p class="area-note">Published focus is the Eagle Ford and South Texas. Houston is the headquarters. Laredo and the Permian are not named as coverage on this site. Those two pages are for asking about a quote.</p>
+      </nav>
     </div>
     <div class="map-wrap">
       <div class="map-bg"></div>
@@ -705,8 +743,15 @@ section[id]{scroll-margin-top:5rem}
     </div>
     <div class="footer-col">
       <h3>Service</h3>
-      <p style="margin-top:1rem;font-size:.875rem;line-height:1.6;color:var(--muted)">Natural gas generator rentals for oil &amp; gas operators across the Eagle Ford and broader Texas. Frio AI monitoring on every unit we put on location.</p>
-      <p style="margin-top:.75rem;font-size:.875rem;font-weight:500">50&ndash;400 kW units</p>
+      <ul>
+        <li><a href="/natural-gas-generator-rental.html">Natural gas generator rental</a></li>
+        <li><a href="/oilfield-generator-rental.html">Oilfield generator rental</a></li>
+        <li><a href="/eagle-ford-generator-rental.html">Eagle Ford</a></li>
+        <li><a href="/south-texas-generator-rental.html">South Texas</a></li>
+        <li><a href="/houston-generator-rental.html">Houston headquarters</a></li>
+        <li><a href="/laredo-generator-rental.html">Laredo quote request</a></li>
+        <li><a href="/permian-generator-rental.html">Permian quote request</a></li>
+      </ul>
     </div>
   </div>
   <div class="footer-bottom">
