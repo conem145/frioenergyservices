@@ -891,6 +891,18 @@ section[id]{scroll-margin-top:5rem}
 
 
 <script>
+(function () {
+  var header = document.getElementById('site-header');
+  if (!header) return;
+  function paint() {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  paint();
+  window.addEventListener('scroll', paint, { passive: true });
+  window.addEventListener('hashchange', function () { requestAnimationFrame(paint); });
+})();
+</script>
+<script>
 document.addEventListener('DOMContentLoaded', function() {
   var form = document.querySelector('#quote form');
   if (!form) return;
