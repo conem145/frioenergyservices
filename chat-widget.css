@@ -218,22 +218,7 @@
 
 a.svc-line{white-space:normal}
 
-/* The page scrolls inside the body. html keeps the overflow, or the
-   body overflow is handed to the window and copy slides under the button.
-   The button sits in the strip below the body. */
-html {
-  background: #0a1018;
-  height: 100dvh;
-  overflow: hidden;
-}
-body {
-  height: calc(100dvh - 5.75rem);
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-
 @media (max-width: 800px) {
-  body { height: calc(100dvh - 4.5rem); }
   .frio-chat-btn {
     width: 2.75rem;
     height: 2.75rem;
@@ -258,4 +243,47 @@ body {
     max-height: calc(100dvh - 12rem);
     overflow-y: auto;
   }
+  /* Clear the icon. Pad the text, not the container, so the stat row stays full width.
+     min-width: 0 lets that padding wrap inside the column instead of widening the page. */
+  body :is(p, li, h1, h2, h3, figcaption, dt, dd, label, .btn, .chip) {
+    padding-right: 2.5rem;
+    min-width: 0;
+  }
+  :is(.cards, .coverage-grid, .quote-grid, .info-cards, .layout, .monitor-layout, .footer-grid, .form-grid, .job-layout) > *,
+  .end-cta .box > *,
+  .job-main,
+  .job-block,
+  .card {
+    min-width: 0;
+  }
+  .header :is(p, li, h1, h2, h3, .btn),
+  .phone-bar :is(p, li),
+  .mobile-nav :is(p, li, .btn),
+  .stats :is(p, li, h1, h2, h3) {
+    padding-right: 0;
+  }
+  .footer-brand {
+    padding-right: 2.5rem;
+  }
+  /* End CTA is full-bleed, so it needs the whole icon inset. */
+  .end-cta :is(p, h2, h3) {
+    padding-right: 4rem;
+  }
+  .stat-label,
+  .monitor-proof-item .lab {
+    padding-right: 1.25rem;
+  }
+  .phone-box a {
+    white-space: normal;
+  }
+  .phone-box a span {
+    white-space: nowrap;
+  }
+  .monitor-panel-head {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+}
+@media (max-width: 360px) {
+  .heading { font-size: 1.7rem; }
 }
