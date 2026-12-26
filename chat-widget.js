@@ -31,25 +31,34 @@
       '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Ask Frio</span>'
     );
     btn.type = "button";
-    btn.setAttribute("aria-label", "Open Frio chat");
+    btn.id = "frio-chat-btn";
+    btn.setAttribute("aria-label", "Ask Frio");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "frio-chat-panel");
 
     var panel = el("div", "frio-chat-panel");
+    panel.id = "frio-chat-panel";
     panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "Frio Energy chat");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-labelledby", "frio-chat-title");
+    panel.setAttribute("aria-hidden", "true");
 
     var header = el("div", "frio-chat-header");
     var titles = el("div", "");
-    titles.appendChild(el("h3", "", "Frio Energy Assistant"));
+    var title = el("p", "frio-chat-title", "Frio Energy Assistant");
+    title.id = "frio-chat-title";
+    titles.appendChild(title);
     titles.appendChild(
       el("p", "", "Superintelligence · your units, live")
     );
-    var close = el("button", "frio-chat-close", "×");
+    var close = el("button", "frio-chat-close", '<span aria-hidden="true">×</span><span class="frio-visually-hidden">Close</span>');
     close.type = "button";
-    close.setAttribute("aria-label", "Close chat");
     header.appendChild(titles);
     header.appendChild(close);
 
     var messages = el("div", "frio-chat-messages");
+    messages.setAttribute("role", "log");
+    messages.setAttribute("aria-label", "Chat messages");
     addBubble(
       messages,
       "bot",
@@ -58,23 +67,36 @@
 
     var lead = el("form", "frio-lead-form");
     lead.innerHTML =
-      '<p class="frio-lead-title">Have someone call you</p>' +
-      '<input name="name" autocomplete="name" maxlength="80" placeholder="Name" required>' +
-      '<input name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="Phone" required>' +
-      '<input name="company" autocomplete="organization" maxlength="80" placeholder="Company">' +
-      '<input name="location" maxlength="120" placeholder="Location (pad, town, or county)">' +
-      '<textarea name="details" maxlength="1000" placeholder="Job details (kW, wellhead gas, timing)"></textarea>' +
+      '<p class="frio-lead-title" id="frio-lead-title">Have someone call you</p>' +
+      '<label class="frio-visually-hidden" for="frio-lead-name">Name</label>' +
+      '<input id="frio-lead-name" name="name" autocomplete="name" maxlength="80" placeholder="Name" required aria-required="true">' +
+      '<label class="frio-visually-hidden" for="frio-lead-phone">Phone</label>' +
+      '<input id="frio-lead-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="Phone" required aria-required="true">' +
+      '<label class="frio-visually-hidden" for="frio-lead-company">Company</label>' +
+      '<input id="frio-lead-company" name="company" autocomplete="organization" maxlength="80" placeholder="Company">' +
+      '<label class="frio-visually-hidden" for="frio-lead-location">Location</label>' +
+      '<input id="frio-lead-location" name="location" maxlength="120" placeholder="Location (pad, town, or county)">' +
+      '<label class="frio-visually-hidden" for="frio-lead-details">Job details</label>' +
+      '<textarea id="frio-lead-details" name="details" maxlength="1000" placeholder="Job details (kW, wellhead gas, timing)"></textarea>' +
       '<button type="submit">Send lead</button>';
+    lead.setAttribute("aria-labelledby", "frio-lead-title");
 
     var form = el("form", "frio-chat-form");
+    var inputLabel = document.createElement("label");
+    inputLabel.className = "frio-visually-hidden";
+    inputLabel.htmlFor = "frio-chat-input";
+    inputLabel.textContent = "Ask Frio";
     var input = document.createElement("input");
+    input.id = "frio-chat-input";
     input.type = "text";
     input.placeholder = "Ask about gensets, service, coverage…";
     input.autocomplete = "off";
     input.maxLength = 1000;
+    input.setAttribute("aria-label", "Ask Frio");
     var send = document.createElement("button");
     send.type = "submit";
     send.textContent = "Send";
+    form.appendChild(inputLabel);
     form.appendChild(input);
     form.appendChild(send);
 
@@ -95,13 +117,37 @@
 
     function setOpen(v) {
       open = v;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.setAttribute("aria-hidden", open ? "false" : "true");
+      document.documentElement.classList.toggle("frio-chat-open", open);
       if (open) {
         panel.classList.add("open");
         input.focus();
       } else {
         panel.classList.remove("open");
+        if (document.activeElement !== btn) btn.focus();
       }
     }
+
+    panel.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      var items = panel.querySelectorAll("button, input, textarea, a[href]");
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
 
     btn.addEventListener("click", function () {
       setOpen(!open);

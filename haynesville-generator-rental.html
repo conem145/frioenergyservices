@@ -114,6 +114,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <header class="header">
 <div class="phone-bar">
   <div class="container phone-bar-inner">
@@ -140,7 +141,7 @@
   <div class="header-btns">
     <a href="tel:+18303461222" class="btn btn-phone btn-sm" aria-label="Sales (830) 346-1222"><span class="wide-label">Sales</span><span class="short-label">Sales</span></a>
   </div>
-  <button class="mobile-toggle" type="button" onclick="document.getElementById('mobile-nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+  <button class="mobile-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Menu" onclick="toggleMobile(this)"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 <div class="container basin-bar">
   <nav class="basins" aria-label="Basins">
@@ -180,7 +181,7 @@
   <a href="sms:+18304839575" class="mobile-cta" onclick="closeMobile()">Text 24/7 Service</a>
 </div>
 </header>
-<main>
+<main id="content">
 <section class="page-hero">
   <div class="container">
     <p class="eyebrow">Haynesville</p>
@@ -296,6 +297,7 @@
     <div class="footer-bottom">
       <p>&copy; 2026 Frio Energy Services. All rights reserved.</p>
       <p>One call. Full service. No hassle.</p>
+<p><a href="/accessibility.html">Accessibility</a></p>
     </div>
   </div>
 </footer>
@@ -305,6 +307,14 @@
 function closeMobile() {
   var nav = document.getElementById('mobile-nav');
   if (nav) nav.classList.remove('open');
+  var btn = document.querySelector('.mobile-toggle');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+function toggleMobile(btn) {
+  var nav = document.getElementById('mobile-nav');
+  if (!nav) return;
+  var open = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 function openFrioChat() {
   var btn = document.querySelector('.frio-chat-btn');

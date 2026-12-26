@@ -18,7 +18,7 @@
 :root{
 --bg:#0a1018;--bg-el:#111927;--surface:#151f2e;--surface-2:#1a2740;
 --border:#1e2d3d;--border-strong:#2a3f55;
---fg:#e8edf4;--muted:#8899aa;--subtle:#5c6d7e;
+--fg:#e8edf4;--muted:#8899aa;--subtle:#9fb0c3;
 --accent:#3b82f6;--accent-soft:#60a5fa;
 --primary:#1e3a5f;--success:#22c55e;--warn:#ef4444;
 --font-sans:'Inter',system-ui,sans-serif;
@@ -27,12 +27,16 @@
 html{scroll-behavior:smooth}
 body{font-family:var(--font-sans);background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
+.skip-link{position:absolute;left:.75rem;top:.75rem;z-index:10000;padding:.65rem 1rem;border-radius:8px;background:#fff;color:#0a1018;font-weight:700;text-decoration:none;transform:translateY(-200%)}
+.skip-link:focus{transform:none}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+:where(p, dd, .lede, .prose, .section-text, .line, .hero-phones, figcaption) a{text-decoration:underline;text-underline-offset:.15em}
 img{display:block;max-width:100%}
 .container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
 @media(min-width:640px){.container{padding:0 2rem}}
 
 /* Header */
-.header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .2s,border-color .2s;border-bottom:1px solid transparent;background:rgba(10,16,24,.95);backdrop-filter:blur(12px);border-color:var(--border)}
+.header{position:fixed;top:0;left:0;right:0;z-index:50;background:#0a1018;border-bottom:1px solid var(--border)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;height:4rem;gap:1rem}
 .logo{display:flex;align-items:center;gap:.625rem}
 .logo img{height:2.25rem;width:2.25rem;border-radius:4px;object-fit:contain}
@@ -46,8 +50,8 @@ nav.desktop a:hover,nav.desktop a.active{background:var(--surface-2);color:var(-
 .header-btns{display:none;align-items:center;gap:.5rem}
 @media(min-width:768px){.header-btns{display:flex}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:.875rem;font-weight:600;border-radius:8px;padding:.625rem 1.25rem;border:1px solid transparent;cursor:pointer;transition:all .15s;text-decoration:none;white-space:nowrap}
-.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn-primary:hover{background:#2563eb}
+.btn-primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.btn-primary:hover{background:#1e40af}
 .btn-outline{background:transparent;color:var(--fg);border-color:var(--border)}
 .btn-outline:hover{background:var(--surface-2);border-color:var(--border-strong)}
 .btn-phone{background:#166534;color:#fff;border-color:#166534}
@@ -58,7 +62,7 @@ nav.desktop a:hover,nav.desktop a.active{background:var(--surface-2);color:var(-
 .phone-bar .phone-bar-inner{max-width:none;padding-left:.45rem;padding-right:.45rem}
 .phone-bar-inner{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:.25rem .4rem;padding:.4rem 0;font-size:clamp(.56rem,2.35vw,.8125rem);line-height:1.2;white-space:nowrap;overflow:hidden}
 .phone-bar a,.phone-bar .phone-svc{color:#fff;font-weight:600;white-space:nowrap}
-.phone-sep{color:#5c6d7e;font-weight:500}
+.phone-sep{color:#9fb0c3;font-weight:500}
 @media(min-width:900px){.phone-bar-inner{justify-content:flex-end;font-size:.8125rem;gap:.4rem .9rem;overflow:visible}}
 .btn-sm{padding:.5rem 1rem;font-size:.8125rem}
 .btn-lg{padding:.75rem 1.5rem;font-size:.9375rem}
@@ -73,7 +77,7 @@ nav.desktop a:hover,nav.desktop a.active{background:var(--surface-2);color:var(-
 @media(min-width:768px){.mobile-nav{display:none!important}}
 
 /* Page hero */
-.page-hero{padding:10.5rem 0 8rem;border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--bg-el) 0%,var(--bg) 100%)}
+.page-hero{padding:10.5rem 0 8rem;border-bottom:1px solid var(--border);background:#0a1018}
 @media(min-width:800px){.page-hero{padding-top:8.75rem;padding-bottom:3rem}}
 .eyebrow{font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
 .page-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.25rem);font-weight:700;line-height:1.1;margin-top:.75rem;letter-spacing:-.02em}
@@ -116,7 +120,8 @@ nav.desktop a:hover,nav.desktop a.active{background:var(--surface-2);color:var(-
 .cta-band{padding:0 1.5rem 4rem}
 @media(min-width:640px){.cta-band{padding:0 2rem 5rem}}
 .cta-inner{max-width:1200px;margin:0 auto;border:1px solid var(--border-strong);border-radius:16px;background:var(--primary);position:relative;overflow:hidden}
-.cta-glow{position:absolute;top:-5rem;right:-5rem;width:16rem;height:16rem;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.5),transparent 70%);opacity:.3;pointer-events:none}
+.cta-inner .btn-outline{background:#1e3a5f}
+.cta-glow{display:none}
 .cta-content{position:relative;padding:2.5rem 1.5rem;display:flex;flex-direction:column;gap:1.5rem}
 @media(min-width:640px){.cta-content{padding:3rem 2.5rem}}
 @media(min-width:1024px){.cta-content{flex-direction:row;align-items:center;justify-content:space-between;padding:3rem 3.5rem}}
@@ -169,6 +174,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
 <!-- Header -->
 <header class="header" id="site-header">
@@ -187,7 +193,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <div class="logo-sub">Services</div>
  </div>
  </a>
- <nav class="desktop">
+ <nav class="desktop" aria-label="Primary">
  <a href="/#why">Why Frio</a>
  <a href="/#process">How It Works</a>
  <a href="/#fleet">Fleet</a>
@@ -205,7 +211,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  Sales
  </a>
  </div>
- <button class="mobile-toggle" onclick="document.getElementById('mobile-nav').classList.toggle('open')" aria-label="Menu">&#9776;</button>
+ <button class="mobile-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Menu" onclick="toggleMobile(this)"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 <div id="mobile-nav" class="mobile-nav">
  <a href="/#why" onclick="closeMobile()">Why Frio</a>
@@ -232,6 +238,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <a href="sms:+18304839575" class="mobile-cta" onclick="closeMobile()">Text 24/7 Service</a>
 </div>
 </header>
+<main id="content">
 
 <!-- Page hero -->
 <section class="page-hero">
@@ -424,6 +431,7 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
 </section>
 
 <!-- Footer -->
+</main>
 <footer>
 <div class="container">
  <div class="footer-grid">
@@ -476,14 +484,23 @@ footer{border-top:1px solid var(--border);background:var(--bg-el)}
  <div class="footer-bottom">
  <p>&copy; 2026 Frio Energy Services. All rights reserved.</p>
  <p>One call. Full service. No hassle.</p>
+<p><a href="/accessibility.html">Accessibility</a></p>
  </div>
 </div>
 </footer>
 
 <script>
 function closeMobile() {
- var nav = document.getElementById('mobile-nav');
- if (nav) nav.classList.remove('open');
+  var nav = document.getElementById('mobile-nav');
+  if (nav) nav.classList.remove('open');
+  var btn = document.querySelector('.mobile-toggle');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+function toggleMobile(btn) {
+  var nav = document.getElementById('mobile-nav');
+  if (!nav) return;
+  var open = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 </script>
 <link rel="stylesheet" href="/chat-widget.css">

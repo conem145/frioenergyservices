@@ -14,13 +14,13 @@
   font-size: 0.9rem;
   font-weight: 600;
   color: #fff;
-  background: #3b82f6;
+  background: #1d4ed8;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   transition: background 0.15s, transform 0.15s;
 }
 .frio-chat-btn:hover {
-  background: #2563eb;
+  background: #1e40af;
   transform: translateY(-1px);
 }
 .frio-chat-btn svg {
@@ -66,7 +66,7 @@
 .frio-chat-header p {
   margin: 0.15rem 0 0;
   font-size: 0.7rem;
-  color: #8899aa;
+  color: #9fb0c3;
 }
 .frio-chat-close {
   border: 1px solid #2a3f55;
@@ -134,15 +134,14 @@
   padding: 0 0.75rem;
   font: inherit;
   font-size: 0.875rem;
-  outline: none;
 }
 .frio-chat-form input:focus {
-  border-color: #3b82f6;
+  border-color: #93c5fd;
 }
 .frio-chat-form button {
   border: none;
   border-radius: 8px;
-  background: #3b82f6;
+  background: #1d4ed8;
   color: #fff;
   font: inherit;
   font-weight: 600;
@@ -157,11 +156,13 @@
 .frio-chat-hint {
   padding: 0 0.75rem 0.65rem;
   font-size: 0.68rem;
-  color: #5c6d7e;
+  color: #9fb0c3;
   background: #151f2e;
 }
 .frio-chat-hint a {
-  color: #60a5fa;
+  color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
 }
 
 .frio-lead-form {
@@ -190,7 +191,6 @@
   padding: 0.4rem 0.6rem;
   font: inherit;
   font-size: 0.78rem;
-  outline: none;
 }
 .frio-lead-form textarea {
   min-height: 2.6rem;
@@ -198,8 +198,20 @@
 }
 .frio-lead-form input:focus,
 .frio-lead-form textarea:focus {
-  border-color: #3b82f6;
+  border-color: #93c5fd;
 }
+.frio-visually-hidden{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+.frio-chat-title{margin:0;font-size:.95rem;font-weight:700}
 .frio-lead-form button {
   border: none;
   border-radius: 8px;
@@ -219,6 +231,21 @@
 a.svc-line{white-space:normal}
 
 @media (max-width: 800px) {
+  html.frio-chat-open header,
+  html.frio-chat-open main,
+  html.frio-chat-open footer {
+    visibility: hidden;
+  }
+  .frio-chat-panel.open {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
   .frio-chat-btn {
     width: 2.75rem;
     height: 2.75rem;
@@ -259,7 +286,12 @@ a.svc-line{white-space:normal}
   .header :is(p, li, h1, h2, h3, .btn),
   .phone-bar :is(p, li),
   .mobile-nav :is(p, li, .btn),
-  .stats :is(p, li, h1, h2, h3) {
+  .stats :is(p, li, h1, h2, h3),
+  .map-label :is(p, a),
+  .cta-inner :is(p, a, h2, h3),
+  .hero-content :is(p, li, h1, h2, a),
+  .monitor-panel :is(p, li, span),
+  .prose :is(p, a, h2) {
     padding-right: 0;
   }
   .footer-brand {
