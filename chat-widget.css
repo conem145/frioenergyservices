@@ -286,12 +286,7 @@ a.svc-line{white-space:normal}
   .header :is(p, li, h1, h2, h3, .btn),
   .phone-bar :is(p, li),
   .mobile-nav :is(p, li, .btn),
-  .stats :is(p, li, h1, h2, h3),
-  .map-label :is(p, a),
-  .cta-inner :is(p, a, h2, h3),
-  .hero-content :is(p, li, h1, h2, a),
-  .monitor-panel :is(p, li, span),
-  .prose :is(p, a, h2) {
+  .stats :is(p, li, h1, h2, h3) {
     padding-right: 0;
   }
   .footer-brand {
